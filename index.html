@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Portal - Login & Verification</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="container">
+            <div class="form-card">
+                <div class="form-header">
+                    <h1>Welcome to Health Portal</h1>
+                    <p>Please sign in or create your account</p>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter your username">
+                        <span class="error-message" id="username-error"></span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                        <span class="error-message" id="phone-error"></span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="email">Email ID</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email">
+                        <span class="error-message" id="email-error"></span>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password">
+                        <span class="error-message" id="password-error"></span>
+                    </div>
+                    
+                    <button type="submit" class="primary-btn">Sign In / Sign Up</button>
+                </form>
+                
+                <div class="form-footer">
+                    <p>By continuing, you agree to our <a href="#">Terms of Service</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aadhaar Verification Page -->
+    <div id="aadhaarPage" class="page">
+        <div class="container">
+            <div class="form-card">
+                <div class="form-header">
+                    <h1>Aadhaar Verification</h1>
+                    <p>Please upload your Aadhaar card for identity verification</p>
+                </div>
+                
+                <form id="aadhaarForm">
+                    <div class="upload-section">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 15L12 2M12 2L15 5M12 2L9 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 17L2 19C2 20.1046 2.89543 21 4 21L20 21C21.1046 21 22 20.1046 22 19L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h3>Upload Aadhaar Card</h3>
+                            <p>Drag and drop your Aadhaar card here, or click to browse</p>
+                            <p class="file-info">Supports: JPG, PNG, PDF (Max 5MB)</p>
+                            <input type="file" id="aadhaarFile" accept=".jpg,.jpeg,.png,.pdf" hidden>
+                        </div>
+                        
+                        <div class="file-selected" id="fileSelected" style="display: none;">
+                            <div class="file-info-display">
+                                <div class="file-icon">📄</div>
+                                <div class="file-details">
+                                    <span class="file-name" id="fileName"></span>
+                                    <span class="file-size" id="fileSize"></span>
+                                </div>
+                                <button type="button" class="remove-file" id="removeFile">×</button>
+                            </div>
+                        </div>
+                        
+                        <span class="error-message" id="file-error"></span>
+                    </div>
+                    
+                    <button type="submit" class="primary-btn" id="uploadBtn" disabled>Upload Aadhaar</button>
+                </form>
+                
+                <div class="form-footer">
+                    <p><a href="#" id="backToLogin">← Back to Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Scanning Page -->
+    <div id="photoPage" class="page">
+        <div class="container">
+            <div class="form-card photo-card">
+                <div class="form-header">
+                    <h1>Face Verification</h1>
+                    <p>Please position your face within the camera frame for verification</p>
+                </div>
+                
+                <div class="camera-section">
+                    <div class="camera-container">
+                        <video id="cameraVideo" autoplay playsinline></video>
+                        <canvas id="captureCanvas" style="display: none;"></canvas>
+                        <div class="camera-overlay">
+                            <div class="face-outline"></div>
+                        </div>
+                        <div class="camera-status" id="cameraStatus">
+                            <span class="status-text">Position your face in the frame</span>
+                        </div>
+                    </div>
+                    
+                    <div class="camera-preview" id="cameraPreview" style="display: none;">
+                        <img id="capturedPhoto" src="" alt="Captured photo">
+                        <div class="preview-actions">
+                            <button type="button" class="secondary-btn" id="retakeBtn">Retake Photo</button>
+                            <button type="button" class="primary-btn" id="verifyPhotoBtn">Verify Face</button>
+                        </div>
+                    </div>
+                    
+                    <span class="error-message" id="camera-error"></span>
+                </div>
+                
+                <div class="camera-controls">
+                    <button type="button" class="primary-btn" id="captureBtn">Capture Photo</button>
+                    <button type="button" class="secondary-btn" id="switchCameraBtn" style="display: none;">Switch Camera</button>
+                </div>
+                
+                <div class="form-footer">
+                    <p><a href="#" id="backToAadhaar">← Back to Aadhaar Verification</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                    <path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h2>Successfully Verified!</h2>
+            <p>Your face verification has been completed successfully. All verifications are now complete.</p>
+            <button type="button" class="primary-btn" id="modalNextBtn">Continue</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
